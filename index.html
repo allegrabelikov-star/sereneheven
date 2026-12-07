@@ -191,8 +191,8 @@ h1 {
   pointer-events: none;
 }
 
-.jar-glow-target.glow {
-  animation: jarGlow 1.2s ease;
+.jar-glow-target {
+  display: none;
 }
 
 @keyframes jarGlow {
@@ -338,16 +338,15 @@ h1 {
   position: absolute;
   z-index: 6;
   left: 50%;
-  top: 73%;
-  transform: translate(-50%, 10px);
-  width: min(85%, 420px);
-  padding: 20px 24px;
+  top: 50%;
+  transform: translate(-50%, -40%);
+  width: min(85%, 440px);
+  padding: 25px 28px;
   text-align: center;
-  border: 1px solid rgba(231,218,191,.25);
-  border-radius: 12px;
-  background: rgba(12,18,34,.82);
+  border: 1px solid rgba(231,218,191,.22);
+  border-radius: 14px;
+  background: rgba(9,16,30,.72);
   backdrop-filter: blur(12px);
-  box-shadow: 0 8px 35px rgba(0,0,0,.2);
   opacity: 0;
   pointer-events: none;
   transition: opacity 1s ease, transform 1s ease;
@@ -355,7 +354,7 @@ h1 {
 
 .message.show {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(-50%, -50%);
 }
 
 .message-label {
@@ -467,9 +466,6 @@ h1 {
     </div>
   </div>
 
-  <div class="game-content">
-    <h2 class="game-title">A little wish from the stars</h2>
-    <p class="game-subtitle">Catch one, and see what finds you.</p>
 
 <div class="jar-glow-target" id="jarGlowTarget"></div>
   </div>
@@ -580,6 +576,14 @@ function createStar() {
 
   const x = 5 + Math.random() * 90;
   const duration = 9 + Math.random() * 7;
+  const size = 1.5 + Math.random() * 3;
+const brightness = 0.45 + Math.random() * 0.5;
+
+star.style.width = size + "px";
+star.style.height = size + "px";
+star.style.opacity = brightness;
+star.style.boxShadow =
+  `0 0 ${size * 1.5}px rgba(243,217,155,${brightness})`;
 
   star.style.left = x + "%";
   star.style.top = "-20px";
@@ -610,11 +614,6 @@ function catchStar(star) {
 
   document.getElementById("counter").textContent =
     String(collected).padStart(2,"0") + " / 10";
-
-  const glow = document.getElementById("jarGlowTarget");
-  glow.classList.remove("glow");
-  void glow.offsetWidth;
-  glow.classList.add("glow");
 
   const wish = wishes[Math.floor(Math.random() * wishes.length)];
   document.getElementById("messageText").textContent = wish;

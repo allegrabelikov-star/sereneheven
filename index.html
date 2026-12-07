@@ -446,7 +446,7 @@ h1 {
     <p class="question">What would you like to do?</p>
 
     <div class="choices">
-      <a class="choice" onclick="openStars()">Look up for the wish from the stars ✦</a>
+      <a class="choice" onclick="openStars()">Look up for the wish from the stars </a>
       <a class="choice" href="#let-it-go">Let the ocean carry it all away</a>
     </div>
   </section>
@@ -477,16 +477,32 @@ h1 {
 
   <p class="game-footer">There's no rush. Let the stars find you.</p>
 
-  <div id="checkin">
-    <div class="checkin-card">
-      <h2>Your 10th star ✨</h2>
-      <p>We've collected ten little stars together. Before we collect more, how are you feeling?</p>
-      <button onclick="continueStars()">I'm okay. I just need some time with myself.</button>
-      <button onclick="continueStars()">I'm feeling a little overwhelmed.</button>
-      <button onclick="continueStars()">I need someone to talk to.</button>
-      <button onclick="continueStars()">I don't really know how I feel.</button>
-    </div>
+<div id="checkin">
+  <div class="checkin-card" id="checkinContent">
+    <h2>Your 10th star ✨</h2>
+    <p>
+      We've collected ten little stars together.
+      Before we collect more, how are you feeling?
+    </p>
+
+    <button onclick="showCheckin('okay')">
+      I'm okay. I just need some time with myself.
+    </button>
+
+    <button onclick="showCheckin('overwhelmed')">
+      I'm feeling a little overwhelmed.
+    </button>
+
+    <button onclick="showCheckin('talk')">
+      I need someone to talk to.
+    </button>
+
+    <button onclick="showCheckin('unsure')">
+      I don't really know how I feel.
+    </button>
   </div>
+</div>
+
 </section>
 
 <script>
@@ -635,18 +651,148 @@ function catchStar(star) {
 
     if (collected === 10) {
       setTimeout(() => {
-        document.getElementById("checkin").style.display = "flex";
+        resetCheckin();
+document.getElementById("checkin").style.display = "flex";
       }, 1000);
     }
   }, 4500);
 }
 
 function continueStars() {
+
+function showCheckin(choice) {
+  const content = document.getElementById("checkinContent");
+
+  if (choice === "okay") {
+    content.innerHTML = `
+      <h2>I'm glad you're here. ✨</h2>
+      <p>
+        We can collect more stars whenever you're ready.
+        There's no rush. You can stay as long as you like.
+      </p>
+      <button onclick="continueStars()">
+        Collect more stars ✦
+      </button>
+      <button onclick="closeCheckin()">
+        Just stay here
+      </button>
+    `;
+  }
+
+  else if (choice === "overwhelmed") {
+    content.innerHTML = `
+      <h2>A little overwhelmed?</h2>
+      <p>
+        You don't have to keep everything inside.
+        Would you like to visit the ocean and let some
+        of those feelings out?
+      </p>
+      <p>
+        Whatever you write here won't be saved.
+        No journal, no history. Just your words,
+        gently carried away by the sea.
+      </p>
+      <button onclick="openComingSoon('Let It Go')">
+        Let the ocean carry it away 🌊
+      </button>
+      <button onclick="closeCheckin()">
+        Maybe later
+      </button>
+    `;
+  }
+
+  else if (choice === "talk") {
+    content.innerHTML = `
+      <h2>You don't have to be alone with it. 🌙</h2>
+      <p>
+        Sometimes it helps to have somewhere to put
+        your thoughts into words. Starlight is here
+        to listen, whenever you're ready.
+      </p>
+      <button onclick="openComingSoon('Starlight')">
+        Talk to Starlight ✨
+      </button>
+      <button onclick="closeCheckin()">
+        Maybe another time
+      </button>
+    `;
+  }
+
+  else if (choice === "unsure") {
+    content.innerHTML = `
+      <h2>It's okay not to know.</h2>
+      <p>
+        You don't need a name for everything you feel.
+        You don't have to figure it all out right now.
+      </p>
+      <p>
+        Maybe you'd like to collect a few more stars,
+        or perhaps talk to someone for a while.
+        Or you can simply sit here.
+      </p>
+      <button onclick="continueStars()">
+        Stay a little longer ✨
+      </button>
+      <button onclick="openComingSoon('Starlight')">
+        Talk to Starlight 🌙
+      </button>
+      <button onclick="closeCheckin()">
+        Just sit here for a while
+      </button>
+    `;
+  }
+}
+
+function continueStars() {
   collected = 0;
+
   document.getElementById("counter").textContent = "00 / 10";
   document.getElementById("checkin").style.display = "none";
+
   canCatch = true;
 }
+
+function closeCheckin() {
+  document.getElementById("checkin").style.display = "none";
+}
+
+function openComingSoon(activity) {
+  const content = document.getElementById("checkinContent");
+
+  content.innerHTML = `
+    <h2>${activity} 🌙</h2>
+    <p>
+      This little place is still being prepared.
+      We'll meet you here soon.
+    </p>
+    <button onclick="closeCheckin()">
+      Back to the stars ✦
+    </button>
+  `;
+}
+
+function resetCheckin() {
+  document.getElementById("checkinContent").innerHTML = `
+    <h2>Your 10th star ✨</h2>
+    <p>
+      We've collected ten little stars together.
+      Before we collect more, how are you feeling?
+    </p>
+    <button onclick="showCheckin('okay')">
+      I'm okay. I just need some time with myself.
+    </button>
+    <button onclick="showCheckin('overwhelmed')">
+      I'm feeling a little overwhelmed.
+    </button>
+    <button onclick="showCheckin('talk')">
+      I need someone to talk to.
+    </button>
+    <button onclick="showCheckin('unsure')">
+      I don't really know how I feel.
+    </button>
+  `;
+}
+
 </script>
 
 </body>

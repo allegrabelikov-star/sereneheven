@@ -152,22 +152,53 @@ h1 {
 }
 
 .falling-star {
+  appearance: none;
+  border: 0;
+  padding: 0;
   position: absolute;
   width: 5px;
   height: 5px;
   border-radius: 50%;
   background: #f3d99b;
-  box-shadow: 0 0 8px 2px rgba(243,217,155,.55);
+  box-shadow: 0 0 5px 1px rgba(243,217,155,.5);
   cursor: pointer;
   animation: falling linear forwards;
-  padding: 8px;
-  background-clip: content-box;
-  box-sizing: content-box;
+}
+
+.falling-star::before {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
 }
 
 @keyframes falling {
   from { transform: translateY(-30px); }
   to { transform: translateY(110vh); }
+}
+.jar-glow-target {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 1%;
+  transform: translateX(-50%);
+  width: 170px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.jar-glow-target.glow {
+  animation: jarGlow 1.2s ease;
+}
+
+@keyframes jarGlow {
+  50% {
+    box-shadow: 0 0 55px 15px rgba(246,221,160,.35);
+  }
 }
 
 .top-bar {
@@ -440,9 +471,7 @@ h1 {
     <h2 class="game-title">A little wish from the stars</h2>
     <p class="game-subtitle">Catch one, and see what finds you.</p>
 
-    <div class="jar" id="jar">
-      <div class="jar-stars" id="jarStars"></div>
-    </div>
+<div class="jar-glow-target" id="jarGlowTarget"></div>
   </div>
 
   <div class="message" id="message">
@@ -564,30 +593,28 @@ function createStar() {
 
 function catchStar(star) {
   if (!canCatch || collected >= 10) return;
+
   canCatch = false;
 
-  star.style.transition = "all 1s ease";
   star.style.animation = "none";
+  star.style.transition = "all .8s ease";
   star.style.position = "fixed";
   star.style.left = "50%";
-  star.style.top = "49%";
-  star.style.transform = "scale(2)";
+  star.style.top = "85%";
+  star.style.transform = "scale(.2)";
   star.style.opacity = "0";
 
-  setTimeout(() => star.remove(), 1000);
+  setTimeout(() => star.remove(), 800);
 
   collected++;
+
   document.getElementById("counter").textContent =
     String(collected).padStart(2,"0") + " / 10";
 
-  const dot = document.createElement("span");
-  dot.className = "jar-star";
-  document.getElementById("jarStars").appendChild(dot);
-
-  const jar = document.getElementById("jar");
-  jar.classList.remove("jar-glow");
-  void jar.offsetWidth;
-  jar.classList.add("jar-glow");
+  const glow = document.getElementById("jarGlowTarget");
+  glow.classList.remove("glow");
+  void glow.offsetWidth;
+  glow.classList.add("glow");
 
   const wish = wishes[Math.floor(Math.random() * wishes.length)];
   document.getElementById("messageText").textContent = wish;
@@ -597,10 +624,15 @@ function catchStar(star) {
   void message.offsetWidth;
   message.classList.add("show");
 
+  // Bisa menangkap bintang berikutnya setelah animasi selesai
+  setTimeout(() => {
+    canCatch = true;
+  }, 850);
+
   clearTimeout(messageTimer);
+
   messageTimer = setTimeout(() => {
     message.classList.remove("show");
-    canCatch = true;
 
     if (collected === 10) {
       setTimeout(() => {
@@ -613,7 +645,6 @@ function catchStar(star) {
 function continueStars() {
   collected = 0;
   document.getElementById("counter").textContent = "00 / 10";
-  document.getElementById("jarStars").innerHTML = "";
   document.getElementById("checkin").style.display = "none";
   canCatch = true;
 }

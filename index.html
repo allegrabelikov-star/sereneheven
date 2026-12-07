@@ -693,9 +693,9 @@ function showCheckin(choice) {
       <button onclick="openComingSoon('Let It Go')">
         Let the ocean carry it away 🌊
       </button>
-      <button onclick="closeCheckin()">
-        Maybe later
-      </button>
+   <button onclick="continueStars()">
+  Maybe later
+</button>
     `;
   }
 
@@ -734,9 +734,9 @@ function showCheckin(choice) {
       <button onclick="openComingSoon('Starlight')">
         Talk to Starlight 🌙
       </button>
-      <button onclick="closeCheckin()">
-        Just sit here for a while
-      </button>
+<button onclick="continueStars()">
+  Just sit here for a while
+</button>
     `;
   }
 }
@@ -748,6 +748,21 @@ function continueStars() {
   document.getElementById("checkin").style.display = "none";
 
   canCatch = true;
+
+  resetCheckin();
+
+  const message = document.getElementById("message");
+  document.getElementById("messageText").textContent =
+    "Take your time. I'll check on you in 10 more stars. ✨";
+
+  message.classList.remove("show");
+  void message.offsetWidth;
+  message.classList.add("show");
+
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(() => {
+    message.classList.remove("show");
+  }, 5000);
 }
 
 function closeCheckin() {

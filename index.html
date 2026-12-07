@@ -2,211 +2,621 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1c">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>Serene Haven</title>
 
-  <title>Serene Haven</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  color: #f4eee4;
+  background: #080d1c;
+  font-family: Georgia, serif;
+}
 
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      overflow: hidden;
-      background: #080d1c;
-      color: #f4eee4;
-      font-family: Georgia, 'Times New Roman', serif;
-    }
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 500px;
+  overflow: hidden;
+}
 
-    .night {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      height: 100vh;
-      height: 100svh;
-      min-height: 500px;
-      overflow: hidden;
+/* HOMEPAGE */
 
-      background-image:
-        linear-gradient(
-          180deg,
-          rgba(5, 12, 27, 0.12) 0%,
-          rgba(5, 12, 27, 0.20) 45%,
-          rgba(5, 12, 27, 0.35) 100%
-        ),
-        url("./ocean-night.webp");
+#home {
+  background:
+    linear-gradient(rgba(5,12,27,.18), rgba(5,12,27,.35)),
+    url("./ocean-night.webp") center / cover no-repeat;
+}
 
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-    }
+.home-content {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 92%;
+  text-align: center;
+}
 
-    .content {
-      position: absolute;
-      z-index: 2;
-      top: 47%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(92%, 760px);
-      text-align: center;
-    }
+.eyebrow {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 23px;
+  color: #e5dfd5;
+}
 
-    .eyebrow {
-      margin-bottom: 23px;
-      font-family: Arial, sans-serif;
-      font-size: 10px;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: #e5dfd5;
-      opacity: 0.85;
-    }
+h1 {
+  font-size: clamp(42px,7vw,76px);
+  font-weight: normal;
+}
 
-    h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      font-weight: normal;
-      letter-spacing: 1px;
-      line-height: 1.1;
-      text-shadow: 0 2px 25px rgba(0, 0, 0, 0.18);
-    }
+.subtitle {
+  margin-top: 20px;
+  font-style: italic;
+  color: #e4dce0;
+}
 
-    .subtitle {
-      margin-top: 20px;
-      font-size: clamp(14px, 2vw, 17px);
-      font-style: italic;
-      color: #e4dce0;
-    }
+.question {
+  margin: 65px 0 27px;
+  font: 14px Arial, sans-serif;
+  letter-spacing: 1px;
+}
 
-    .question {
-      margin-top: 65px;
-      margin-bottom: 27px;
-      font-size: 14px;
-      letter-spacing: 1px;
-      color: #f0e9df;
-    }
+.choices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    .choices {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
+.choice {
+  display: inline-block;
+  min-width: 210px;
+  padding: 15px 22px;
+  border: 1px solid rgba(238,225,211,.65);
+  border-radius: 40px;
+  color: #f4eee4;
+  background: rgba(13,24,42,.25);
+  backdrop-filter: blur(5px);
+  text-decoration: none;
+  transition: .3s;
+  cursor: pointer;
+}
 
-    .choice {
-      min-width: 210px;
-      padding: 16px 25px;
-      border: 1px solid rgba(238, 225, 211, 0.75);
-      border-radius: 40px;
-      background: rgba(13, 24, 42, 0.20);
-      backdrop-filter: blur(5px);
-      color: #f4eee4;
-      text-decoration: none;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 14px;
-      letter-spacing: 0.3px;
-      transition: all 0.4s ease;
-    }
+.choice:hover {
+  background: rgba(255,255,255,.14);
+  transform: translateY(-3px);
+}
 
-    .choice:hover {
-      background: rgba(238, 225, 211, 0.15);
-      border-color: #fff0d9;
-      transform: translateY(-3px);
-    }
+.home-footer {
+  position: absolute;
+  bottom: 25px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  font-style: italic;
+  color: #e5d8c7;
+}
 
-    .footer {
-      position: absolute;
-      z-index: 2;
-      bottom: 30px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      color: #e5d8c7;
-      font-size: 12px;
-      font-style: italic;
-      letter-spacing: 0.5px;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
-    }
+/* LUCKY STARS */
 
-    @media (max-width: 520px) {
-      .night {
-        background-position: 53% center;
-      }
+#lucky {
+  display: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, #1b2340 0%, transparent 55%),
+    linear-gradient(180deg, #080d1c, #111a2e 65%, #080d1c);
+}
 
-      .content {
-        top: 47%;
-      }
+#lucky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center,
+    transparent 20%, rgba(0,0,0,.25) 100%);
+}
 
-      .eyebrow {
-        font-size: 9px;
-        letter-spacing: 3px;
-      }
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 8% 15%, #fff 90%, transparent),
+    radial-gradient(1px 1px at 19% 32%, #e5d8b9 90%, transparent),
+    radial-gradient(1px 1px at 29% 12%, #fff 90%, transparent),
+    radial-gradient(1.5px 1.5px at 40% 25%, #fff 90%, transparent),
+    radial-gradient(1px 1px at 53% 9%, #e5d8b9 90%, transparent),
+    radial-gradient(1px 1px at 65% 29%, #fff 90%, transparent),
+    radial-gradient(1px 1px at 76% 14%, #fff 90%, transparent),
+    radial-gradient(1px 1px at 89% 35%, #e5d8b9 90%, transparent),
+    radial-gradient(1px 1px at 14% 55%, #fff 90%, transparent),
+    radial-gradient(1px 1px at 91% 62%, #fff 90%, transparent),
+    radial-gradient(1px 1px at 32% 72%, #fff 90%, transparent),
+    radial-gradient(1px 1px at 72% 78%, #e5d8b9 90%, transparent);
+  opacity: .7;
+}
 
-      .question {
-        margin-top: 48px;
-      }
+.star-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+}
 
-      .choices {
-        flex-direction: column;
-        gap: 13px;
-      }
+.falling-star {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f3d99b;
+  box-shadow: 0 0 8px 2px rgba(243,217,155,.55);
+  cursor: pointer;
+  animation: falling linear forwards;
+  padding: 8px;
+  background-clip: content-box;
+  box-sizing: content-box;
+}
 
-      .choice {
-        width: min(270px, 100%);
-      }
+@keyframes falling {
+  from { transform: translateY(-30px); }
+  to { transform: translateY(110vh); }
+}
 
-      .footer {
-        bottom: 20px;
-        font-size: 11px;
-      }
-    }
+.top-bar {
+  position: absolute;
+  z-index: 5;
+  top: 25px;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1px;
+  color: #c8c7d1;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      .choice {
-        transition: none;
-      }
-    }
-  </style>
+.back {
+  color: inherit;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.counter {
+  text-align: right;
+  line-height: 1.8;
+}
+
+.counter strong {
+  display: block;
+  color: #f0dcae;
+  font: 22px Georgia, serif;
+}
+
+.game-content {
+  position: absolute;
+  z-index: 3;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.game-title {
+  font-size: clamp(24px,4vw,34px);
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
+.game-subtitle {
+  margin-top: 12px;
+  color: #b9bac8;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* GLASS JAR */
+
+.jar {
+  position: relative;
+  width: 150px;
+  height: 175px;
+  margin-top: 42px;
+  border: 2px solid rgba(221,229,239,.38);
+  border-top: 0;
+  border-radius: 17px 17px 35px 35px;
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.015) 45%,
+    rgba(255,255,255,.08)
+  );
+  box-shadow:
+    inset 8px 0 15px rgba(255,255,255,.035),
+    0 0 35px rgba(201,195,173,.06);
+  overflow: hidden;
+}
+
+.jar::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -3px;
+  width: 150px;
+  height: 10px;
+  border: 2px solid rgba(221,229,239,.45);
+  border-radius: 5px;
+  background: rgba(200,210,225,.12);
+}
+
+.jar::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 3px;
+  height: 125px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+}
+
+.jar-stars {
+  position: absolute;
+  inset: 20px 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: end;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+}
+
+.jar-star {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f6dda0;
+  box-shadow: 0 0 9px 3px rgba(246,221,160,.45);
+}
+
+.jar-glow {
+  animation: jarGlow .8s ease;
+}
+
+@keyframes jarGlow {
+  50% { box-shadow: 0 0 45px rgba(246,221,160,.35); }
+}
+
+/* MESSAGE */
+
+.message {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 73%;
+  transform: translate(-50%, 10px);
+  width: min(85%, 420px);
+  padding: 20px 24px;
+  text-align: center;
+  border: 1px solid rgba(231,218,191,.25);
+  border-radius: 12px;
+  background: rgba(12,18,34,.82);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 35px rgba(0,0,0,.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.message-label {
+  color: #e8d3a4;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.message-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #f0e9df;
+}
+
+.game-footer {
+  position: absolute;
+  z-index: 3;
+  bottom: 30px;
+  width: 100%;
+  text-align: center;
+  color: #aeb2c2;
+  font-size: 12px;
+  font-style: italic;
+}
+
+#checkin {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(5,9,20,.88);
+  text-align: center;
+}
+
+.checkin-card {
+  max-width: 420px;
+}
+
+.checkin-card h2 {
+  font-size: 29px;
+  font-weight: normal;
+  color: #efdbad;
+  margin-bottom: 18px;
+}
+
+.checkin-card p {
+  color: #d0ced3;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.checkin-card button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border: 1px solid rgba(235,220,190,.35);
+  border-radius: 30px;
+  background: rgba(255,255,255,.05);
+  color: #f4eee4;
+  font: 13px Georgia, serif;
+  cursor: pointer;
+}
+
+@media(max-width:520px) {
+  .home-content { top: 46%; }
+  .question { margin-top: 45px; }
+  .choices { flex-direction: column; align-items: center; }
+  .choice { width: 250px; }
+  .game-content { top: 46%; }
+  .message { top: 72%; }
+}
+</style>
 </head>
 
 <body>
-  <main class="night">
 
-    <section class="content">
-      <p class="eyebrow">
-        An escape from everything
-      </p>
+<!-- HOMEPAGE -->
+<main id="home" class="screen">
+  <section class="home-content">
+    <p class="eyebrow">A little escape from everything</p>
+    <h1>Serene Haven</h1>
+    <p class="subtitle">A little space for everything you feel.</p>
+    <p class="question">What would you like to do tonight?</p>
 
-      <h1>Serene Haven</h1>
+    <div class="choices">
+      <a class="choice" onclick="openStars()">Look up to the stars ✦</a>
+      <a class="choice" href="#let-it-go">Look down to the ocean</a>
+    </div>
+  </section>
+  <p class="home-footer">There's no rush. Stay as long as you need.</p>
+</main>
 
-      <p class="subtitle">
-        A little space for what you feel.
-      </p>
+<!-- LUCKY STARS -->
+<section id="lucky" class="screen">
+  <div class="sky-stars"></div>
+  <div class="star-field" id="starField"></div>
 
-      <p class="question">
-        What would you like to do tonight?
-      </p>
+  <div class="top-bar">
+    <button class="back" onclick="goHome()">← BACK</button>
+    <div class="counter">
+      LITTLE STARS COLLECTED
+      <strong id="counter">00 / 10</strong>
+    </div>
+  </div>
 
-      <div class="choices">
-        <a class="choice" href="#lucky-stars">
-          Look up for wish from the stars
-        </a>
+  <div class="game-content">
+    <h2 class="game-title">A little wish from the stars</h2>
+    <p class="game-subtitle">Catch one, and see what finds you.</p>
 
-        <a class="choice" href="#let-it-go">
-          Let the ocean carry it all away
-        </a>
-      </div>
-    </section>
+    <div class="jar" id="jar">
+      <div class="jar-stars" id="jarStars"></div>
+    </div>
+  </div>
 
-    <p class="footer">
-      There's no competition. Stay as long as you need.
-    </p>
+  <div class="message" id="message">
+    <p class="message-label">A little wish for you ✦</p>
+    <p class="message-text" id="messageText"></p>
+  </div>
 
-  </main>
+  <p class="game-footer">There's no rush. Let the stars find you.</p>
+
+  <div id="checkin">
+    <div class="checkin-card">
+      <h2>Your 10th star ✨</h2>
+      <p>We've collected ten little stars together. Before we collect more, how are you feeling?</p>
+      <button onclick="continueStars()">I'm okay. I just need some time with myself.</button>
+      <button onclick="continueStars()">I'm feeling a little overwhelmed.</button>
+      <button onclick="continueStars()">I need someone to talk to.</button>
+      <button onclick="continueStars()">I don't really know how I feel.</button>
+    </div>
+  </div>
+</section>
+
+<script>
+const wishes = [
+  "May you find a little peace in the middle of an ordinary day.",
+  "There are still songs you haven't heard that will feel like home.",
+  "Somewhere, a cat is being absolutely ridiculous. You deserve to see it.",
+  "May tomorrow be a little gentler with you.",
+  "I hope you get to eat something really, really good soon.",
+  "There are mornings you haven't woken up to yet, with sunlight falling just right.",
+  "You don't have to earn your rest.",
+  "May someone remember the little things about you.",
+  "Your favorite conversation might still be waiting to happen.",
+  "I hope you find a new favorite song by accident.",
+  "Some days, getting through the day is quite enough.",
+  "May you have a reason to laugh at something wonderfully stupid.",
+  "There are places you haven't visited that will feel strangely familiar.",
+  "I hope the next rain finds you somewhere cozy.",
+  "You are allowed to change your mind.",
+  "May a small kindness find you when you least expect it.",
+  "Somewhere in the future, a day is waiting to surprise you.",
+  "I hope your next cup of coffee tastes exactly right.",
+  "You don't have to have everything figured out tonight.",
+  "May you meet someone who makes silence comfortable.",
+  "There are books you haven't read that might become your favorites.",
+  "I hope you get to see a very good dog today.",
+  "You deserve a life with room for little joys.",
+  "May your home feel warm and safe tonight.",
+  "Some things are worth waiting for, even if you don't know what they are yet.",
+  "I hope you find money in a pocket you forgot about.",
+  "You can take the long way. There is no deadline for becoming yourself.",
+  "May the world surprise you in a lovely little way.",
+  "There are sunsets you haven't seen yet.",
+  "I hope someone makes you laugh until you forget what you were saying.",
+  "You are not behind. Your life is not a race.",
+  "May you find a little wonder in an ordinary Tuesday.",
+  "I hope your favorite snack is on sale.",
+  "You can begin again without making a big announcement about it.",
+  "There are people you haven't met who will be glad they met you.",
+  "May you have days that are wonderfully uneventful.",
+  "I hope you get to sleep in without an alarm sometime soon.",
+  "Even the smallest version of progress counts.",
+  "May you find something beautiful on an ordinary walk.",
+  "There is no shame in needing a softer day.",
+  "I hope a song comes on at exactly the right moment.",
+  "You don't need to turn every experience into a lesson.",
+  "May you always have something small to look forward to.",
+  "Somewhere, a tiny bird is having a very important day.",
+  "I hope you get to try a food you've never tasted before.",
+  "You are allowed to be a work in progress.",
+  "May you be treated with the patience you deserve.",
+  "I hope the next chapter holds something unexpectedly lovely.",
+  "There is still so much ordinary magic left to stumble upon.",
+  "Whatever today was, I hope tomorrow meets you gently."
+];
+
+let collected = 0;
+let spawnTimer;
+let messageTimer;
+let canCatch = true;
+
+function openStars() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("lucky").style.display = "block";
+  startStars();
+}
+
+function goHome() {
+  clearInterval(spawnTimer);
+  document.getElementById("lucky").style.display = "none";
+  document.getElementById("home").style.display = "block";
+  document.getElementById("starField").innerHTML = "";
+}
+
+function startStars() {
+  spawnTimer = setInterval(createStar, 1700);
+  for (let i = 0; i < 5; i++) {
+    setTimeout(createStar, i * 500);
+  }
+}
+
+function createStar() {
+  const field = document.getElementById("starField");
+  const star = document.createElement("button");
+  star.className = "falling-star";
+  star.setAttribute("aria-label", "Catch falling star");
+
+  const x = 5 + Math.random() * 90;
+  const duration = 9 + Math.random() * 7;
+
+  star.style.left = x + "%";
+  star.style.top = "-20px";
+  star.style.animationDuration = duration + "s";
+
+  star.onclick = () => catchStar(star);
+  field.appendChild(star);
+
+  setTimeout(() => star.remove(), duration * 1000);
+}
+
+function catchStar(star) {
+  if (!canCatch || collected >= 10) return;
+  canCatch = false;
+
+  star.style.transition = "all 1s ease";
+  star.style.animation = "none";
+  star.style.position = "fixed";
+  star.style.left = "50%";
+  star.style.top = "49%";
+  star.style.transform = "scale(2)";
+  star.style.opacity = "0";
+
+  setTimeout(() => star.remove(), 1000);
+
+  collected++;
+  document.getElementById("counter").textContent =
+    String(collected).padStart(2,"0") + " / 10";
+
+  const dot = document.createElement("span");
+  dot.className = "jar-star";
+  document.getElementById("jarStars").appendChild(dot);
+
+  const jar = document.getElementById("jar");
+  jar.classList.remove("jar-glow");
+  void jar.offsetWidth;
+  jar.classList.add("jar-glow");
+
+  const wish = wishes[Math.floor(Math.random() * wishes.length)];
+  document.getElementById("messageText").textContent = wish;
+
+  const message = document.getElementById("message");
+  message.classList.remove("show");
+  void message.offsetWidth;
+  message.classList.add("show");
+
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(() => {
+    message.classList.remove("show");
+    canCatch = true;
+
+    if (collected === 10) {
+      setTimeout(() => {
+        document.getElementById("checkin").style.display = "flex";
+      }, 1000);
+    }
+  }, 4500);
+}
+
+function continueStars() {
+  collected = 0;
+  document.getElementById("counter").textContent = "00 / 10";
+  document.getElementById("jarStars").innerHTML = "";
+  document.getElementById("checkin").style.display = "none";
+  canCatch = true;
+}
+</script>
+
 </body>
 </html>

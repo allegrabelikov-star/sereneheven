@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d1c">
-  <title>My Lucky Stars</title>
+
+  <title>Serene Haven</title>
 
   <style>
     * {
@@ -18,315 +19,132 @@
       min-height: 100vh;
       min-height: 100svh;
       overflow: hidden;
-      font-family: Georgia, 'Times New Roman', serif;
-      color: #f4f0e9;
       background: #080d1c;
+      color: #f4eee4;
+      font-family: Georgia, 'Times New Roman', serif;
     }
 
     .night {
       position: relative;
+      isolation: isolate;
       width: 100%;
       height: 100vh;
       height: 100svh;
       min-height: 500px;
       overflow: hidden;
-      isolation: isolate;
-      background:
-        radial-gradient(ellipse at 50% 42%, #202442 0%, transparent 48%),
+
+      background-image:
         linear-gradient(
           180deg,
-          #080d1c 0%,
-          #11172b 43%,
-          #20233b 68%,
-          #10192a 100%
-        );
-    }
+          rgba(5, 12, 27, 0.12) 0%,
+          rgba(5, 12, 27, 0.20) 45%,
+          rgba(5, 12, 27, 0.35) 100%
+        ),
+        url("./ocean-night.webp");
 
-    /* The night sky */
-
-    .sky-glow {
-      position: absolute;
-      width: 75vw;
-      height: 75vw;
-      max-width: 850px;
-      max-height: 850px;
-      left: 50%;
-      top: -25%;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(112, 123, 167, 0.10),
-        transparent 68%
-      );
-      pointer-events: none;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
     }
-
-    .moon {
-      position: absolute;
-      width: clamp(75px, 10vw, 125px);
-      height: clamp(75px, 10vw, 125px);
-      left: 50%;
-      top: 13%;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: #e9e5d8;
-      box-shadow:
-        0 0 25px rgba(225, 224, 213, 0.18),
-        0 0 90px rgba(195, 203, 226, 0.12);
-      animation: moonGlow 7s ease-in-out infinite alternate;
-    }
-
-    @keyframes moonGlow {
-      from {
-        box-shadow:
-          0 0 25px rgba(225, 224, 213, 0.15),
-          0 0 75px rgba(195, 203, 226, 0.08);
-      }
-      to {
-        box-shadow:
-          0 0 35px rgba(225, 224, 213, 0.23),
-          0 0 105px rgba(195, 203, 226, 0.15);
-      }
-    }
-
-    .stars {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(1px 1px at 12% 18%, #fff 90%, transparent),
-        radial-gradient(1px 1px at 24% 35%, #dce5ff 90%, transparent),
-        radial-gradient(1.5px 1.5px at 79% 16%, #fff 90%, transparent),
-        radial-gradient(1px 1px at 88% 38%, #dce5ff 90%, transparent),
-        radial-gradient(1px 1px at 67% 29%, #fff 90%, transparent),
-        radial-gradient(1.5px 1.5px at 37% 12%, #fff 90%, transparent),
-        radial-gradient(1px 1px at 8% 48%, #dce5ff 90%, transparent),
-        radial-gradient(1px 1px at 93% 55%, #fff 90%, transparent),
-        radial-gradient(1px 1px at 53% 8%, #fff 90%, transparent),
-        radial-gradient(1px 1px at 44% 30%, #dce5ff 90%, transparent);
-      opacity: 0.65;
-      animation: starTwinkle 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes starTwinkle {
-      from { opacity: 0.35; }
-      to { opacity: 0.8; }
-    }
-
-    /* The ocean */
-
-    .ocean {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 39%;
-      overflow: hidden;
-      background: linear-gradient(
-        180deg,
-        #202b40 0%,
-        #111d30 38%,
-        #091321 100%
-      );
-    }
-
-    .horizon {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: rgba(197, 202, 215, 0.18);
-      box-shadow: 0 0 22px rgba(197, 202, 215, 0.12);
-    }
-
-    .reflection {
-      position: absolute;
-      top: -5%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 30%;
-      height: 100%;
-      opacity: 0.35;
-      background: linear-gradient(
-        180deg,
-        rgba(231, 229, 215, 0.55),
-        rgba(177, 189, 211, 0.12) 40%,
-        transparent 100%
-      );
-      filter: blur(16px);
-      clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-    }
-
-    .wave {
-      position: absolute;
-      left: -15%;
-      width: 130%;
-      height: 50px;
-      border-top: 1px solid rgba(190, 204, 220, 0.12);
-      border-radius: 50%;
-      animation: waveMove 12s ease-in-out infinite alternate;
-    }
-
-    .wave-one { top: 27%; }
-    .wave-two {
-      top: 52%;
-      opacity: 0.6;
-      animation-delay: -4s;
-    }
-    .wave-three {
-      top: 76%;
-      opacity: 0.35;
-      animation-delay: -7s;
-    }
-
-    @keyframes waveMove {
-      from { transform: translateX(-2%) scaleY(1); }
-      to { transform: translateX(2%) scaleY(1.3); }
-    }
-
-    /* Small fireflies */
-
-    .fireflies {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .firefly {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #f5d99a;
-      box-shadow: 0 0 9px 3px rgba(245, 217, 154, 0.3);
-      animation: float 6s ease-in-out infinite alternate,
-                 fireflyGlow 3s ease-in-out infinite alternate;
-    }
-
-    .firefly:nth-child(1) {
-      left: 12%; top: 75%; animation-delay: -1s;
-    }
-    .firefly:nth-child(2) {
-      left: 22%; top: 83%; animation-delay: -3s;
-    }
-    .firefly:nth-child(3) {
-      left: 83%; top: 77%; animation-delay: -2s;
-    }
-    .firefly:nth-child(4) {
-      left: 91%; top: 86%; animation-delay: -4s;
-    }
-    .firefly:nth-child(5) {
-      left: 72%; top: 89%; animation-delay: -1.5s;
-    }
-    .firefly:nth-child(6) {
-      left: 7%; top: 89%; animation-delay: -3.5s;
-    }
-
-    @keyframes float {
-      from { transform: translate(0, 0); }
-      to { transform: translate(12px, -20px); }
-    }
-
-    @keyframes fireflyGlow {
-      from { opacity: 0.2; }
-      to { opacity: 0.9; }
-    }
-
-    /* Homepage content */
 
     .content {
       position: absolute;
-      z-index: 5;
-      top: 48%;
+      z-index: 2;
+      top: 47%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(90%, 700px);
+      width: min(92%, 760px);
       text-align: center;
     }
 
     .eyebrow {
+      margin-bottom: 23px;
       font-family: Arial, sans-serif;
       font-size: 10px;
       letter-spacing: 5px;
       text-transform: uppercase;
-      color: #c1bfd0;
-      opacity: 0.75;
-      margin-bottom: 22px;
+      color: #e5dfd5;
+      opacity: 0.85;
     }
 
     h1 {
-      font-size: clamp(38px, 7vw, 72px);
+      font-size: clamp(42px, 7vw, 76px);
       font-weight: normal;
       letter-spacing: 1px;
-      color: #f2eee5;
-      text-shadow: 0 0 35px rgba(224, 221, 211, 0.12);
+      line-height: 1.1;
+      text-shadow: 0 2px 25px rgba(0, 0, 0, 0.18);
     }
 
     .subtitle {
-      margin-top: 17px;
-      font-size: clamp(13px, 2vw, 16px);
+      margin-top: 20px;
+      font-size: clamp(14px, 2vw, 17px);
       font-style: italic;
-      letter-spacing: 0.4px;
-      color: #c4c4d0;
-      opacity: 0.85;
+      color: #e4dce0;
     }
 
     .question {
       margin-top: 65px;
-      margin-bottom: 25px;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      color: #d2d0d7;
+      margin-bottom: 27px;
+      font-size: 14px;
+      letter-spacing: 1px;
+      color: #f0e9df;
     }
 
     .choices {
       display: flex;
       justify-content: center;
-      gap: 18px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 18px;
     }
 
     .choice {
-      min-width: 190px;
-      padding: 15px 22px;
-      border: 1px solid rgba(225, 225, 235, 0.22);
-      border-radius: 30px;
-      color: #e9e5e0;
+      min-width: 210px;
+      padding: 16px 25px;
+      border: 1px solid rgba(238, 225, 211, 0.75);
+      border-radius: 40px;
+      background: rgba(13, 24, 42, 0.20);
+      backdrop-filter: blur(5px);
+      color: #f4eee4;
       text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      letter-spacing: 0.5px;
-      background: rgba(255, 255, 255, 0.035);
-      backdrop-filter: blur(8px);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 14px;
+      letter-spacing: 0.3px;
       transition: all 0.4s ease;
     }
 
     .choice:hover {
-      background: rgba(255, 255, 255, 0.10);
-      border-color: rgba(225, 225, 235, 0.55);
+      background: rgba(238, 225, 211, 0.15);
+      border-color: #fff0d9;
       transform: translateY(-3px);
     }
 
     .footer {
       position: absolute;
-      z-index: 5;
-      bottom: 27px;
+      z-index: 2;
+      bottom: 30px;
       left: 0;
       width: 100%;
       text-align: center;
-      font-family: Arial, sans-serif;
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: #b6bac7;
-      opacity: 0.6;
+      color: #e5d8c7;
+      font-size: 12px;
+      font-style: italic;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
     }
 
     @media (max-width: 520px) {
+      .night {
+        background-position: 53% center;
+      }
+
       .content {
-        top: 49%;
+        top: 47%;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
       }
 
       .question {
@@ -335,28 +153,22 @@
 
       .choices {
         flex-direction: column;
-        align-items: center;
-        gap: 12px;
+        gap: 13px;
       }
 
       .choice {
-        width: min(260px, 100%);
-      }
-
-      .ocean {
-        height: 34%;
+        width: min(270px, 100%);
       }
 
       .footer {
-        bottom: 17px;
+        bottom: 20px;
+        font-size: 11px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+      .choice {
+        transition: none;
       }
     }
   </style>
@@ -365,31 +177,12 @@
 <body>
   <main class="night">
 
-    <div class="sky-glow"></div>
-    <div class="stars"></div>
-    <div class="moon"></div>
-
-    <div class="ocean">
-      <div class="horizon"></div>
-      <div class="reflection"></div>
-      <div class="wave wave-one"></div>
-      <div class="wave wave-two"></div>
-      <div class="wave wave-three"></div>
-    </div>
-
-    <div class="fireflies">
-      <span class="firefly"></span>
-      <span class="firefly"></span>
-      <span class="firefly"></span>
-      <span class="firefly"></span>
-      <span class="firefly"></span>
-      <span class="firefly"></span>
-    </div>
-
     <section class="content">
-      <p class="eyebrow">A little escape from everything</p>
+      <p class="eyebrow">
+        A little escape from everything
+      </p>
 
-      <h1>My Lucky Stars</h1>
+      <h1>Serene Haven</h1>
 
       <p class="subtitle">
         A little space for everything you feel.

@@ -1098,12 +1098,16 @@ function continueStars() {
 function goToOcean() {
   
 function goBackFromOcean() {
-  document.getElementById("let-it-go").style.display = "none";
-  document.getElementById("home").style.display = "block";
+  const oceanPage = document.getElementById("let-it-go");
+  const homePage = document.getElementById("home");
+  const writingArea = document.getElementById("releaseText");
+  const writingPrompt = document.getElementById("writingPrompt");
 
-  // Clear temporary writing when leaving
-  document.getElementById("releaseText").value = "";
-  document.getElementById("writingPrompt").classList.remove("hidden");
+  oceanPage.style.display = "none";
+  homePage.style.display = "block";
+
+  if (writingArea) writingArea.value = "";
+  if (writingPrompt) writingPrompt.classList.remove("hidden");
 }
 
   

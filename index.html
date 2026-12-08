@@ -732,9 +732,10 @@ h1 {
 }
 
 
+
 .ocean-back {
   position: absolute;
-  z-index: 5;
+  z-index: 999;
   top: 25px;
   left: 25px;
 
@@ -742,19 +743,20 @@ h1 {
   border: 1px solid rgba(235,225,210,.3);
   border-radius: 25px;
 
-  background: rgba(8,15,28,.3);
+  background: rgba(8,15,28,.6);
   color: #e8e2d8;
 
   font: 11px Arial, sans-serif;
   letter-spacing: 1.5px;
   cursor: pointer;
+  pointer-events: auto;
   backdrop-filter: blur(5px);
-  transition: background .2s ease;
 }
 
 .ocean-back:hover {
   background: rgba(255,255,255,.15);
 }
+
 
 </style>
 </head>
@@ -1159,14 +1161,20 @@ function toggleWritingPrompt() {
 
 <!-- LET IT GO OCEAN SCENE -->
 <section id="let-it-go" class="ocean-page">
-  
-<button class="ocean-back" onclick="goBackFromOcean()">
-  ← BACK
-</button>
 
+  <button class="ocean-back" onclick="goBackFromOcean()">
+    ← BACK
+  </button>
 
-  <!-- Gentle fireflies -->
   <div class="ocean-fireflies" aria-hidden="true">
+    ...
+  </div>
+
+  <div class="writing-sheet">
+    ...
+  </div>
+
+</section>
     <span class="ocean-firefly"></span>
     <span class="ocean-firefly"></span>
     <span class="ocean-firefly"></span>

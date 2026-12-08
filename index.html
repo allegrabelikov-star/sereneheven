@@ -477,31 +477,25 @@ h1 {
 
   <p class="game-footer">There's no rush. Let the stars find you.</p>
 
+
 <div id="checkin">
   <div class="checkin-card" id="checkinContent">
     <h2>Your 10th star ✨</h2>
     <p>
       We've collected ten little stars together.
-      Before we collect more, how are you feeling?
+      How would you like to spend a little more time here?
     </p>
 
-    <button onclick="showCheckin('okay')">
-      I'm okay. I just need some time with myself.
+    <button onclick="continueStars()">
+      Stay among the stars ✨
     </button>
 
-    <button onclick="showCheckin('overwhelmed')">
-      I'm feeling a little overwhelmed.
-    </button>
-
-    <button onclick="showCheckin('talk')">
-      I need someone to talk to.
-    </button>
-
-    <button onclick="showCheckin('unsure')">
-      I don't really know how I feel.
+    <button onclick="goToOcean()">
+      Let the ocean carry it all away 🌊
     </button>
   </div>
 </div>
+
 
 </section>
 
@@ -611,6 +605,7 @@ star.style.boxShadow =
   setTimeout(() => star.remove(), duration * 1000);
 }
 
+
 function catchStar(star) {
   if (!canCatch || collected >= 10) return;
 
@@ -629,7 +624,7 @@ function catchStar(star) {
   collected++;
 
   document.getElementById("counter").textContent =
-    String(collected).padStart(2,"0") + " / 10";
+    String(collected).padStart(2, "0") + " / 10";
 
   const wish = wishes[Math.floor(Math.random() * wishes.length)];
   document.getElementById("messageText").textContent = wish;
@@ -639,24 +634,32 @@ function catchStar(star) {
   void message.offsetWidth;
   message.classList.add("show");
 
-  // Bisa menangkap bintang berikutnya setelah animasi selesai
+  clearTimeout(messageTimer);
+
+  if (collected === 10) {
+    // Stop accepting stars after the tenth one
+    canCatch = false;
+
+    messageTimer = setTimeout(() => {
+      message.classList.remove("show");
+
+      setTimeout(() => {
+        document.getElementById("checkin").style.display = "flex";
+      }, 1000);
+    }, 4500);
+
+    return;
+  }
+
   setTimeout(() => {
     canCatch = true;
   }, 850);
 
-  clearTimeout(messageTimer);
-
   messageTimer = setTimeout(() => {
     message.classList.remove("show");
-
-    if (collected === 10) {
-      setTimeout(() => {
-        resetCheckin();
-document.getElementById("checkin").style.display = "flex";
-      }, 1000);
-    }
   }, 4500);
 }
+
 
 function showCheckin(choice) {
   const content = document.getElementById("checkinContent");
@@ -741,70 +744,44 @@ function showCheckin(choice) {
   }
 }
 
+
 function continueStars() {
   collected = 0;
+  canCatch = true;
 
   document.getElementById("counter").textContent = "00 / 10";
   document.getElementById("checkin").style.display = "none";
 
-  canCatch = true;
-
-  resetCheckin();
-
   const message = document.getElementById("message");
   document.getElementById("messageText").textContent =
-    "Take your time. I'll check on you in 10 more stars. ✨";
+    "Alright. We'll stay a little longer. ✨";
 
   message.classList.remove("show");
   void message.offsetWidth;
   message.classList.add("show");
 
   clearTimeout(messageTimer);
+
   messageTimer = setTimeout(() => {
     message.classList.remove("show");
-  }, 5000);
+  }, 4500);
 }
 
-function closeCheckin() {
+function goToOcean() {
   document.getElementById("checkin").style.display = "none";
+
+  // Temporary destination until Let It Go is built
+  document.getElementById("messageText").textContent =
+    "The ocean is waiting for you. 🌊";
+
+  const message = document.getElementById("message");
+  message.classList.remove("show");
+  void message.offsetWidth;
+  message.classList.add("show");
+
+  clearTimeout(messageTimer);
 }
 
-function openComingSoon(activity) {
-  const content = document.getElementById("checkinContent");
-
-  content.innerHTML = `
-    <h2>${activity} 🌙</h2>
-    <p>
-      This little place is still being prepared.
-      We'll meet you here soon.
-    </p>
-    <button onclick="closeCheckin()">
-      Back to the stars ✦
-    </button>
-  `;
-}
-
-function resetCheckin() {
-  document.getElementById("checkinContent").innerHTML = `
-    <h2>Your 10th star ✨</h2>
-    <p>
-      We've collected ten little stars together.
-      Before we collect more, how are you feeling?
-    </p>
-    <button onclick="showCheckin('okay')">
-      I'm okay. I just need some time with myself.
-    </button>
-    <button onclick="showCheckin('overwhelmed')">
-      I'm feeling a little overwhelmed.
-    </button>
-    <button onclick="showCheckin('talk')">
-      I need someone to talk to.
-    </button>
-    <button onclick="showCheckin('unsure')">
-      I don't really know how I feel.
-    </button>
-  `;
-}
 
 </script>
 

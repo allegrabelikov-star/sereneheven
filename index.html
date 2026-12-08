@@ -543,7 +543,9 @@ h1 {
 
     <div class="choices">
       <a class="choice" onclick="openStars()">Look up for the wish from the stars </a>
-      <a class="choice" href="#let-it-go">Let the ocean carry it all away</a>
+    <a class="choice" onclick="goToOcean()">
+  Let the ocean carry it all away
+</a>
     </div>
   </section>
   <p class="home-footer">There's no rush. Stay as long as you need.</p>
@@ -864,20 +866,20 @@ function continueStars() {
 }
 
 function goToOcean() {
+  // Stop the Lucky Stars activity
+  clearInterval(spawnTimer);
+
+  // Hide all previous screens
+  document.getElementById("home").style.display = "none";
+  document.getElementById("lucky").style.display = "none";
   document.getElementById("checkin").style.display = "none";
 
-  // Temporary destination until Let It Go is built
-  document.getElementById("messageText").textContent =
-    "The ocean is waiting for you. 🌊";
+  // Hide any remaining wish message
+  document.getElementById("message").classList.remove("show");
 
-  const message = document.getElementById("message");
-  message.classList.remove("show");
-  void message.offsetWidth;
-  message.classList.add("show");
-
-  clearTimeout(messageTimer);
+  // Open Let It Go
+  document.getElementById("let-it-go").style.display = "block";
 }
-
 
 </script>
 

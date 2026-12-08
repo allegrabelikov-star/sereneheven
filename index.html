@@ -528,6 +528,116 @@ h1 {
   }
 }
 
+/* =========================
+   LET IT GO - WRITING SHEET
+========================= */
+
+.writing-sheet {
+  position: absolute;
+  z-index: 3;
+  left: 7%;
+  bottom: 6%;
+  width: min(430px, 43vw);
+  height: min(590px, 78vh);
+  padding: 35px 32px 25px;
+  display: flex;
+  flex-direction: column;
+  background: #f1e8d8;
+  color: #34333a;
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 15px 50px rgba(0,0,0,.28);
+  transform: rotate(-1.5deg);
+}
+
+.sheet-heading {
+  font-size: 25px;
+  font-weight: normal;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.sheet-subtitle {
+  font: 12px Arial, sans-serif;
+  line-height: 1.6;
+  color: #77716b;
+  margin-bottom: 20px;
+}
+
+.writing-area {
+  flex: 1;
+  width: 100%;
+  min-height: 100px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #252c40;
+  font: 19px/1.8 "Caveat", "Segoe Print", cursive;
+}
+
+.writing-area::placeholder {
+  color: #aaa196;
+  opacity: 1;
+}
+
+.ink-tools {
+  border-top: 1px solid rgba(70,60,50,.16);
+  padding-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ink-label {
+  width: 100%;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #77716b;
+}
+
+.ink-button {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 2px solid rgba(50,45,40,.2);
+  cursor: pointer;
+  transition: transform .2s, outline .2s;
+}
+
+.ink-button.active {
+  outline: 2px solid #77716b;
+  outline-offset: 3px;
+  transform: scale(1.08);
+}
+
+.ink-black { background: #292929; }
+.ink-blue { background: #263d69; }
+.ink-burgundy { background: #722f43; }
+.ink-green { background: #405b48; }
+.ink-brown { background: #96613d; }
+.ink-lavender { background: #82749b; }
+
+@media(max-width: 700px) {
+  .writing-sheet {
+    left: 5%;
+    bottom: 5%;
+    width: 90%;
+    height: 72vh;
+    padding: 27px 24px 22px;
+    transform: rotate(-.5deg);
+  }
+
+  .sheet-heading {
+    font-size: 23px;
+  }
+
+  .writing-area {
+    font-size: 18px;
+  }
+}
+
 </style>
 </head>
 
@@ -866,6 +976,19 @@ function continueStars() {
 }
 
 function goToOcean() {
+  
+function setInkColor(color, selectedButton) {
+  const writingArea = document.getElementById("releaseText");
+
+  writingArea.style.color = color;
+
+  document.querySelectorAll(".ink-button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  selectedButton.classList.add("active");
+}
+
   // Stop the Lucky Stars activity
   clearInterval(spawnTimer);
 
@@ -884,9 +1007,11 @@ function goToOcean() {
 </script>
 
 <!-- LET IT GO OCEAN SCENE -->
+
+<!-- LET IT GO OCEAN SCENE -->
 <section id="let-it-go" class="ocean-page">
 
-  <!-- A few gentle fireflies -->
+  <!-- Gentle fireflies -->
   <div class="ocean-fireflies" aria-hidden="true">
     <span class="ocean-firefly"></span>
     <span class="ocean-firefly"></span>
@@ -894,6 +1019,52 @@ function goToOcean() {
     <span class="ocean-firefly"></span>
     <span class="ocean-firefly"></span>
   </div>
+
+  <!-- Writing sheet -->
+  <div class="writing-sheet">
+
+    <h2 class="sheet-heading">
+      Whatever it is, you can leave it here.
+    </h2>
+
+    <p class="sheet-subtitle">
+      This space is yours. Nothing will be kept.
+    </p>
+
+    <textarea
+      id="releaseText"
+      class="writing-area"
+      placeholder="Start wherever you are..."
+      spellcheck="false"
+    ></textarea>
+
+    <div class="ink-tools">
+      <span class="ink-label">Choose your ink</span>
+
+      <button class="ink-button ink-black active"
+        aria-label="Black ink"
+        onclick="setInkColor('#292929', this)"></button>
+
+      <button class="ink-button ink-blue"
+        aria-label="Midnight blue ink"
+        onclick="setInkColor('#263d69', this)"></button>
+
+      <button class="ink-button ink-burgundy"
+        aria-label="Burgundy ink"
+        onclick="setInkColor('#722f43', this)"></button>
+
+      <button class="ink-button ink-green"
+        aria-label="Forest green ink"
+        onclick="setInkColor('#405b48', this)"></button>
+
+      <button class="ink-button ink-brown"
+        aria-label="Golden brown ink"
+        onclick="setInkColor('#96613d', this)"></button>
+
+      <button class="ink-button ink-lavender"
+        aria-label="Lavender ink"
+        onclick="setInkColor('#82749b', this)"></button>
+    </div>
 
 </section>
 

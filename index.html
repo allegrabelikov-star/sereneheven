@@ -635,6 +635,45 @@ h1 {
 }
 
 
+.writing-area-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 100px;
+  display: flex;
+}
+
+.writing-prompt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  color: #777873;
+  transition: opacity .25s ease;
+}
+
+.writing-prompt h2 {
+  font-size: 21px;
+  font-weight: normal;
+  line-height: 1.4;
+  margin-bottom: 9px;
+}
+
+.writing-prompt p {
+  font: 11px/1.6 Arial, sans-serif;
+  margin-bottom: 20px;
+  color: #888982;
+}
+
+.writing-prompt span {
+  font: italic 16px "Caveat", cursive;
+  color: #999a94;
+}
+
+.writing-prompt.hidden {
+  opacity: 0;
+}
+
 .ink-tools {
   border-top: 1px solid rgba(70,70,65,.18);
   padding-top: 13px;
@@ -1073,6 +1112,13 @@ function setInkColor(color, selectedButton) {
   selectedButton.classList.add("active");
 }
 
+function toggleWritingPrompt() {
+  const textarea = document.getElementById("releaseText");
+  const prompt = document.getElementById("writingPrompt");
+
+  prompt.classList.toggle("hidden", textarea.value.length > 0);
+}
+
 </script>
 
 <!-- LET IT GO OCEAN SCENE -->
@@ -1092,20 +1138,24 @@ function setInkColor(color, selectedButton) {
   <!-- Writing sheet -->
   <div class="writing-sheet">
 
-    <h2 class="sheet-heading">
-      Whatever it is, you can leave it here.
-    </h2>
+    
+<div class="writing-area-wrap">
 
-    <p class="sheet-subtitle">
-      This space is yours. Nothing will be kept.
-    </p>
+  <div class="writing-prompt" id="writingPrompt">
+    <h2>Whatever it is, you can leave it here.</h2>
+    <p>This space is yours. Nothing will be kept.</p>
+    <span>Start whenever you're ready.</span>
+  </div>
 
-    <textarea
-      id="releaseText"
-      class="writing-area"
-      placeholder="Start wherever you are..."
-      spellcheck="false"
-    ></textarea>
+  <textarea
+    id="releaseText"
+    class="writing-area"
+    spellcheck="false"
+    oninput="toggleWritingPrompt()"
+  ></textarea>
+
+</div>
+
 
     <div class="ink-tools">
       <span class="ink-label">Choose your ink</span>

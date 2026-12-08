@@ -1132,21 +1132,6 @@ function setInkColor(color, selectedButton) {
   selectedButton.classList.add("active");
 }
 
-  // Stop the Lucky Stars activity
-  clearInterval(spawnTimer);
-
-  // Hide all previous screens
-  document.getElementById("home").style.display = "none";
-  document.getElementById("lucky").style.display = "none";
-  document.getElementById("checkin").style.display = "none";
-
-  // Hide any remaining wish message
-  document.getElementById("message").classList.remove("show");
-
-  // Open Let It Go
-  document.getElementById("let-it-go").style.display = "block";
-}
-
 function setInkColor(color, selectedButton) {
   const writingArea = document.getElementById("releaseText");
 

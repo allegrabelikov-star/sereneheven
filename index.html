@@ -1095,20 +1095,29 @@ function continueStars() {
   }, 4500);
 }
 
+
 function goToOcean() {
-  
+  clearInterval(spawnTimer);
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("lucky").style.display = "none";
+  document.getElementById("checkin").style.display = "none";
+
+  document.getElementById("message").classList.remove("show");
+  document.getElementById("let-it-go").style.display = "block";
+}
+
 function goBackFromOcean() {
-  const oceanPage = document.getElementById("let-it-go");
-  const homePage = document.getElementById("home");
+  document.getElementById("let-it-go").style.display = "none";
+  document.getElementById("home").style.display = "block";
+
   const writingArea = document.getElementById("releaseText");
   const writingPrompt = document.getElementById("writingPrompt");
-
-  oceanPage.style.display = "none";
-  homePage.style.display = "block";
 
   if (writingArea) writingArea.value = "";
   if (writingPrompt) writingPrompt.classList.remove("hidden");
 }
+
 
   
 function setInkColor(color, selectedButton) {

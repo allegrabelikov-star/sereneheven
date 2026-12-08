@@ -733,6 +733,156 @@ h1 {
 
 
 
+
+
+/* LET IT GO - SEND AND RELEASE */
+.send-area {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+}
+.send-button {
+  padding: 10px 22px;
+  border: 1px solid rgba(70,70,65,.35);
+  border-radius: 30px;
+  background: rgba(65,75,70,.08);
+  color: #454641;
+  font: 12px Georgia, serif;
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+.send-button:hover { background: rgba(65,75,70,.16); transform: translateY(-2px); }
+.send-button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+
+.release-stage {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3,10,23,.12);
+}
+.release-stage.visible { display: flex; }
+.release-choice, .release-ending {
+  width: min(420px, 88vw);
+  padding: 30px 26px;
+  text-align: center;
+  color: #f2eee7;
+  border: 1px solid rgba(235,225,210,.28);
+  border-radius: 18px;
+  background: rgba(7,16,31,.82);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 50px rgba(0,0,0,.25);
+}
+.release-choice h2, .release-ending h2 {
+  font-size: 25px;
+  font-weight: normal;
+  color: #ead9b8;
+  margin-bottom: 12px;
+}
+.release-choice p {
+  color: #d4d2d1;
+  font: 13px/1.7 Arial, sans-serif;
+  margin-bottom: 22px;
+}
+.release-choice button, .release-ending button {
+  display: block;
+  width: 100%;
+  margin-top: 11px;
+  padding: 13px 16px;
+  border: 1px solid rgba(235,225,210,.35);
+  border-radius: 30px;
+  background: rgba(255,255,255,.06);
+  color: #f4eee4;
+  font: 13px Georgia, serif;
+  cursor: pointer;
+  transition: background .25s ease;
+}
+.release-choice button:hover, .release-ending button:hover {
+  background: rgba(255,255,255,.15);
+}
+.release-animation {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.release-animation.visible { display: flex; }
+.release-paper {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(300px, 72vw);
+  height: 350px;
+  padding: 28px 24px;
+  overflow: hidden;
+  transform: translate(-50%,-50%) rotate(-2deg);
+  background: #d2d2ca;
+  color: #292929;
+  box-shadow: 0 12px 35px rgba(0,0,0,.35);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 19px/1.65 "Caveat", "Segoe Print", cursive;
+}
+.release-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(35,75,100,.3));
+  opacity: 0;
+}
+.release-animation.sinking .release-paper {
+  animation: paperSink 5s ease-in forwards;
+}
+.release-animation.sinking .release-paper::after {
+  animation: inkWater 4.8s ease-in forwards;
+}
+.release-animation.boating .release-paper {
+  animation: paperBoat 5.2s ease-in-out forwards;
+}
+@keyframes paperSink {
+  0% { transform: translate(-50%,-50%) rotate(-2deg) scale(1); opacity:1; filter:blur(0); }
+  18% { transform: translate(-50%,-42%) rotate(1deg) scale(.98); }
+  42% { transform: translate(-50%,-20%) rotate(-3deg) scale(.94); filter:blur(.3px); }
+  70% { transform: translate(-50%,25%) rotate(4deg) scale(.82); opacity:.8; filter:blur(1px); }
+  100% { transform: translate(-50%,100%) rotate(8deg) scale(.65); opacity:0; filter:blur(5px); }
+}
+@keyframes inkWater {
+  0%,25% { opacity:0; }
+  55% { opacity:.25; }
+  100% { opacity:.85; }
+}
+@keyframes paperBoat {
+  0% { transform: translate(-50%,-50%) rotate(-2deg) scale(1); opacity:1; clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+  25% { transform: translate(-50%,-48%) rotateX(35deg) scale(.9); }
+  48% { transform: translate(-50%,-40%) rotateX(65deg) rotateZ(4deg) scale(.72); clip-path: polygon(50% 0,100% 100%,0 100%); }
+  70% { transform: translate(-50%,-20%) rotate(-5deg) scale(.55); opacity:.9; clip-path: polygon(50% 0,100% 100%,0 100%); }
+  100% { transform: translate(20%,-5%) rotate(8deg) scale(.28); opacity:0; }
+}
+.release-ending {
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+.release-ending.visible { display: block; animation: endingFade .9s ease both; }
+.release-ending p {
+  color: #e0ddd8;
+  font: 14px/1.9 Georgia, serif;
+  margin: 15px 0 22px;
+}
+@keyframes endingFade {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media(max-width:520px) {
+  .release-paper { height: min(330px, 48vh); font-size:17px; }
+  .release-choice, .release-ending { padding:25px 20px; }
+}
+
 .ocean-back {
   position: absolute;
   z-index: 999;
@@ -1099,6 +1249,8 @@ function continueStars() {
 function goToOcean() {
   clearInterval(spawnTimer);
 
+  document.querySelector(".writing-sheet").style.display = "flex";
+  document.getElementById("releaseStage").classList.remove("visible");
   document.getElementById("home").style.display = "none";
   document.getElementById("lucky").style.display = "none";
   document.getElementById("checkin").style.display = "none";
@@ -1108,6 +1260,7 @@ function goToOcean() {
 }
 
 function goBackFromOcean() {
+  document.querySelector(".writing-sheet").style.display = "flex";
   document.getElementById("let-it-go").style.display = "none";
   document.getElementById("home").style.display = "block";
 
@@ -1116,6 +1269,15 @@ function goBackFromOcean() {
 
   if (writingArea) writingArea.value = "";
   if (writingPrompt) writingPrompt.classList.remove("hidden");
+
+  const sendButton = document.getElementById("sendButton");
+  if (sendButton) sendButton.disabled = true;
+
+  document.getElementById("releaseStage").classList.remove("visible");
+  document.querySelector(".writing-sheet").style.display = "flex";
+  document.getElementById("releaseChoice").style.display = "block";
+  document.getElementById("releaseAnimation").className = "release-animation";
+  document.getElementById("releaseEnding").classList.remove("visible");
 }
 
 
@@ -1149,8 +1311,58 @@ function setInkColor(color, selectedButton) {
 function toggleWritingPrompt() {
   const textarea = document.getElementById("releaseText");
   const prompt = document.getElementById("writingPrompt");
+  const sendButton = document.getElementById("sendButton");
 
   prompt.classList.toggle("hidden", textarea.value.length > 0);
+  sendButton.disabled = textarea.value.trim().length === 0;
+}
+
+function showReleaseChoices() {
+  const text = document.getElementById("releaseText").value.trim();
+  if (!text) return;
+
+  document.querySelector(".writing-sheet").style.display = "none";
+  document.getElementById("releaseChoice").style.display = "block";
+  document.getElementById("releaseAnimation").className = "release-animation";
+  document.getElementById("releaseEnding").classList.remove("visible");
+  document.getElementById("releaseStage").classList.add("visible");
+}
+
+function releaseWriting(method) {
+  const textArea = document.getElementById("releaseText");
+  const paper = document.getElementById("releasePaper");
+  const animation = document.getElementById("releaseAnimation");
+
+  paper.textContent = textArea.value;
+  paper.style.color = textArea.style.color || "#292929";
+
+  document.getElementById("releaseChoice").style.display = "none";
+  animation.className = "release-animation visible " +
+    (method === "boat" ? "boating" : "sinking");
+
+  setTimeout(() => {
+    animation.classList.remove("visible");
+    document.getElementById("releaseEnding").classList.add("visible");
+  }, method === "boat" ? 5300 : 5100);
+}
+
+function finishRelease() {
+  document.getElementById("releaseStage").classList.remove("visible");
+  document.getElementById("releaseChoice").style.display = "block";
+  document.getElementById("releaseAnimation").className = "release-animation";
+  document.getElementById("releaseEnding").classList.remove("visible");
+
+  const textArea = document.getElementById("releaseText");
+  const prompt = document.getElementById("writingPrompt");
+  const sendButton = document.getElementById("sendButton");
+
+  textArea.value = "";
+  textArea.style.color = "#292929";
+  prompt.classList.remove("hidden");
+  sendButton.disabled = true;
+
+  document.getElementById("let-it-go").style.display = "none";
+  document.getElementById("home").style.display = "block";
 }
 
 </script>
@@ -1220,6 +1432,37 @@ function toggleWritingPrompt() {
         onclick="setInkColor('#82749b', this)"></button>
     </div>
 
+    <div class="send-area">
+      <button type="button" class="send-button" id="sendButton"
+        onclick="showReleaseChoices()" disabled>
+        Let it drift away 🌊
+      </button>
+    </div>
+
+  </div>
+
+  <div class="release-stage" id="releaseStage">
+    <div class="release-choice" id="releaseChoice">
+      <h2>How would you like to let it go?</h2>
+      <p>There's no right way. Choose the one that feels right tonight.</p>
+      <button type="button" onclick="releaseWriting('boat')">Fold it away ✨</button>
+      <button type="button" onclick="releaseWriting('sink')">Let it sink 🌊</button>
+    </div>
+
+    <div class="release-animation" id="releaseAnimation">
+      <div class="release-paper" id="releasePaper"></div>
+    </div>
+
+    <div class="release-ending" id="releaseEnding">
+      <h2>A little more room to breathe.</h2>
+      <p>
+        You let something go tonight.<br><br>
+        It doesn't mean it never happened. It doesn't mean it didn't matter.<br><br>
+        It just means you don't have to hold it in your hands every second.<br><br>
+        Take a breath. You're still here.
+      </p>
+      <button type="button" onclick="finishRelease()">Return to the shore</button>
+    </div>
   </div>
 
 </section>

@@ -1157,7 +1157,6 @@ function toggleWritingPrompt() {
 
 </script>
 
-<!-- LET IT GO OCEAN SCENE -->
 
 <!-- LET IT GO OCEAN SCENE -->
 <section id="let-it-go" class="ocean-page">
@@ -1166,15 +1165,8 @@ function toggleWritingPrompt() {
     ← BACK
   </button>
 
+  <!-- Fireflies -->
   <div class="ocean-fireflies" aria-hidden="true">
-    ...
-  </div>
-
-  <div class="writing-sheet">
-    ...
-  </div>
-
-</section>
     <span class="ocean-firefly"></span>
     <span class="ocean-firefly"></span>
     <span class="ocean-firefly"></span>
@@ -1185,54 +1177,53 @@ function toggleWritingPrompt() {
   <!-- Writing sheet -->
   <div class="writing-sheet">
 
-    
-<div class="writing-area-wrap">
+    <div class="writing-area-wrap">
 
-  <div class="writing-prompt" id="writingPrompt">
-    <h2>Whatever it is, you can leave it here.</h2>
-    <p>This space is yours. Nothing will be kept.</p>
-    <span>Start whenever you're ready.</span>
-  </div>
+      <div class="writing-prompt" id="writingPrompt">
+        <h2>Whatever it is, you can leave it here.</h2>
+        <p>This space is yours. Nothing will be kept.</p>
+        <span>Start whenever you're ready.</span>
+      </div>
 
-  <textarea
-    id="releaseText"
-    class="writing-area"
-    spellcheck="false"
-    oninput="toggleWritingPrompt()"
-  ></textarea>
+      <textarea
+        id="releaseText"
+        class="writing-area"
+        spellcheck="false"
+        oninput="toggleWritingPrompt()"
+      ></textarea>
 
-</div>
-
+    </div>
 
     <div class="ink-tools">
       <span class="ink-label">Choose your ink</span>
 
-      <button class="ink-button ink-black active"
+      <button type="button" class="ink-button ink-black active"
         aria-label="Black ink"
         onclick="setInkColor('#292929', this)"></button>
 
-      <button class="ink-button ink-blue"
+      <button type="button" class="ink-button ink-blue"
         aria-label="Midnight blue ink"
         onclick="setInkColor('#263d69', this)"></button>
 
-      <button class="ink-button ink-burgundy"
+      <button type="button" class="ink-button ink-burgundy"
         aria-label="Burgundy ink"
         onclick="setInkColor('#722f43', this)"></button>
 
-      <button class="ink-button ink-green"
+      <button type="button" class="ink-button ink-green"
         aria-label="Forest green ink"
         onclick="setInkColor('#405b48', this)"></button>
 
-      <button class="ink-button ink-brown"
+      <button type="button" class="ink-button ink-brown"
         aria-label="Golden brown ink"
         onclick="setInkColor('#96613d', this)"></button>
 
-      <button class="ink-button ink-lavender"
+      <button type="button" class="ink-button ink-lavender"
         aria-label="Lavender ink"
         onclick="setInkColor('#82749b', this)"></button>
     </div>
 
-</section>
+  </div>
 
+</section>
 </body>
 </html>
